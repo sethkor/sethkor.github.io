@@ -2,7 +2,7 @@
 
 The website for my open source tools: [labgate](https://github.com/sethkor/labgate),
 [pvebakery](https://github.com/sethkor/pvebakery), [pvebreakglass](https://github.com/sethkor/pvebreakglass),
-[s3kor](https://github.com/sethkor/s3kor) and a few more. It's served by GitHub Pages at <https://sethkor.github.io>.
+[s3kor](https://github.com/sethkor/s3kor) and a few more. It's served by GitHub Pages at <https://sethkor.com>.
 
 ## How it works
 
@@ -13,6 +13,7 @@ from another site.
 | File | What |
 |---|---|
 | `index.html` | The page |
+| `CNAME` | The site's address, for GitHub Pages |
 | `labgate-page.svg` | labgate's icon, with its background in the page's colour |
 | `s3kor-demo.gif` | A copy of s3kor's [output demo](https://github.com/sethkor/s3kor/blob/master/docs/output-demo.gif): copy it again when that one is re-recorded |
 | `s3kor-demo-still.png` | One frame of it, for visitors who ask for less motion |
