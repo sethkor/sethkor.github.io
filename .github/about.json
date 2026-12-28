@@ -1,0 +1,10 @@
+{
+  "description": "The website for sethkor's open source tools: labgate, pvebakery, pvebreakglass and s3kor",
+  "homepage": "https://sethkor.github.io",
+  "topics": [
+    "github-pages",
+    "homelab",
+    "proxmox-ve",
+    "website"
+  ]
+}

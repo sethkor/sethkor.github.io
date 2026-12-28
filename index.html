@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sethkor: open source tools for Proxmox VE, homelabs and AWS</title>
+<meta name="description" content="Open source tools for Proxmox VE, homelabs and AWS: labgate, pvebakery, pvebreakglass and s3kor.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314232b'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='48' fill='%23ffb454'%3Es%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#14232b;--deep:#0c171d;--line:#2c434e;--text:#e6edf0;--dim:#a3b5bd;--accent:#ffb454;--link:#7fd1c7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center}
+a{color:var(--link);text-underline-offset:.2em}
+html{overflow-x:clip}
+a:focus-visible,button:focus-visible,pre:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main,header,footer{width:min(46rem,100% - 2.5rem);margin-inline:auto}
+header{padding:4rem 0 1rem}
+.demo{display:block;width:min(960px,100vw - 2.5rem);margin:1.8rem 0 .8rem 50%;transform:translateX(-50%)}
+.demo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.icon{display:block;margin:0 auto 1rem}
+h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1.1;margin:.6rem 0 .4rem;color:var(--accent)}
+.tag{font-size:1.35rem;margin:0 auto;text-wrap:balance}
+nav{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.6rem;padding:.5rem 1rem;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{padding:.4rem 0}
+section{scroll-margin-top:3.5rem;padding:3rem 0;border-top:1px solid var(--line)}
+main section:first-child{border-top:0}
+h2{font-size:2rem;line-height:1.2;margin:0 0 .3rem;color:var(--accent)}
+.what{font-size:1.2rem;font-weight:600;margin:0 auto 1rem;text-wrap:balance}
+p{margin:0 auto 1rem;max-width:38rem;text-wrap:pretty}
+.box{position:relative;margin:1.6rem 0 1rem;text-align:left}
+pre{margin:0;padding:1.1rem 5.5rem 1.1rem 1.2rem;background:var(--deep);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.box button{position:absolute;top:.6rem;right:.6rem;font:600 14px/1 system-ui,sans-serif;padding:.6rem .8rem;border:0;border-radius:6px;background:var(--accent);color:var(--deep);cursor:pointer}
+.note{color:var(--dim);font-size:1rem}
+ul{list-style:none;margin:1rem 0 0;padding:0}
+li{margin:.7rem 0}
+footer{padding:2.5rem 0 4rem;border-top:1px solid var(--line);color:var(--dim);font-size:1rem}
+@media(max-width:32rem){section{scroll-margin-top:2.9rem}nav{gap:0 .9rem;padding:.4rem .5rem;font-size:.9rem}pre{padding:3.6rem 1rem 1rem;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>sethkor</h1>
+  <p class="tag">Open source tools for Proxmox VE, homelabs and AWS</p>
+</header>
+<nav aria-label="Projects"><a href="#labgate">labgate</a><a href="#pvebakery">pvebakery</a><a href="#pvebreakglass">pvebreakglass</a><a href="#s3kor">s3kor</a><a href="#more">More</a></nav>
+<main>
+<section id="labgate">
+  <img class="icon" src="labgate-page.svg" width="144" height="144" alt="labgate's robot house, built from server racks, waving and holding a key">
+  <h2>labgate</h2>
+  <p class="what">Let an AI agent work on your homelab without giving it the keys</p>
+  <p>A small gateway holds your devices' credentials. Your agent asks over SSH or MCP, and labgate checks each call against its role, makes the call and returns the answer. There's nothing to open to the internet.</p>
+  <div class="box"><pre tabindex="0"><code>u=https://github.com/sethkor/labgate/releases/latest/download
+curl -fLO $u/labgate-install.sh
+curl -fLO $u/SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS &amp;&amp; bash labgate-install.sh</code></pre></div>
+  <p class="note">Run it as root on a Proxmox VE node, or on a Debian 12 or 13 machine set aside for it. It changes nothing until you say yes.</p>
+  <p><a href="https://github.com/sethkor/labgate" aria-label="labgate on GitHub">GitHub</a> · <a href="https://github.com/sethkor/labgate#install">Install guide</a> · <a href="https://github.com/sethkor/labgate#supported-devices">Supported devices</a></p>
+</section>
+<section id="pvebakery">
+  <h2>pvebakery</h2>
+  <p class="what">Rebuild your Proxmox VE guests, don't patch them</p>
+  <p>An image pipeline modelled on EC2 Image Builder. Describe a VM or container in YAML, and pvebakery builds it, tests it, distributes it across your cluster and refreshes the guests that run it.</p>
+  <div class="box"><pre tabindex="0"><code>pvebakery init --example hello
+pvebakery check
+pvebakery run hello
+pvebakery refresh hello</code></pre></div>
+  <p><a href="https://github.com/sethkor/pvebakery" aria-label="pvebakery on GitHub">GitHub</a> · <a href="https://github.com/sethkor/pvebakery#install">Install guide</a> · <a href="https://github.com/sethkor/pvebakery/tree/main/examples">Examples</a></p>
+</section>
+<section id="pvebreakglass">
+  <h2>pvebreakglass</h2>
+  <p class="what">Root on Proxmox VE only when you really need it</p>
+  <p>Type a 6-digit code from your authenticator and get a root SSH certificate that lasts one hour and works only from your address. Every certificate and login is logged and announced. If you know AWS, it's AssumeRole with MFA, for SSH.</p>
+  <div class="box"><pre tabindex="0"><code>bg.sh sign      # asks for the code from your authenticator
+bg.sh run node1 pveversion
+bg.sh stop</code></pre></div>
+  <p><a href="https://github.com/sethkor/pvebreakglass" aria-label="pvebreakglass on GitHub">GitHub</a> · <a href="https://github.com/sethkor/pvebreakglass#install">Install guide</a> · <a href="https://github.com/sethkor/pvebreakglass#security-model">Security model</a></p>
+</section>
+<section id="s3kor">
+  <h2>s3kor</h2>
+  <p class="what">Up to 13 times faster than the aws CLI on buckets of many small objects</p>
+  <p>Fast S3 tools that follow the aws s3 commands you already know. Copy between accounts with separate credentials for each side.</p>
+  <div class="box"><pre tabindex="0"><code>brew update
+brew trust --cask sethkor/tap/s3kor
+brew install --cask sethkor/tap/s3kor</code></pre></div>
+  <a class="demo" href="s3kor-demo.gif"><picture>
+    <source srcset="s3kor-demo-still.png" media="(prefers-reduced-motion: reduce)">
+    <img src="s3kor-demo.gif" width="1100" height="560" loading="lazy" alt="Terminal recording of s3kor: a copy with progress bars, a copy with a line per object, a sync that prints a summary, and a silent delete">
+  </picture></a>
+  <p class="note">Copy, sync and delete, recorded against a local S3 server</p>
+  <p><a href="https://github.com/sethkor/s3kor" aria-label="s3kor on GitHub">GitHub</a> · <a href="https://github.com/sethkor/s3kor#readme">Documentation</a> · <a href="https://github.com/sethkor/s3kor#performance">How it was measured</a></p>
+</section>
+<section id="more">
+  <h2>More tools</h2>
+  <ul>
+    <li><a href="https://github.com/sethkor/connect-backup">connect-backup</a>: back up and restore Amazon Connect instances</li>
+    <li><a href="https://github.com/sethkor/redback-pvoutput">redback-pvoutput</a>: send Redback inverter data to PVOutput</li>
+  </ul>
+</section>
+</main>
+<footer><p>Found one useful? <a href="https://github.com/sethkor?tab=repositories">Star it on GitHub</a></p><a href="https://github.com/sethkor">GitHub</a> · <a href="https://github.com/sponsors/sethkor">Sponsor</a></footer>
+<script>
+document.querySelectorAll('.box').forEach(function(box){
+  var b=document.createElement('button');b.type='button';b.textContent='Copy';
+  b.addEventListener('click',function(){
+    navigator.clipboard.writeText(box.querySelector('code').textContent).then(function(){b.textContent='Copied'},function(){b.textContent='Failed'});
+    setTimeout(function(){b.textContent='Copy'},1500);
+  });
+  box.appendChild(b);
+});
+</script>
+</body>
+</html>

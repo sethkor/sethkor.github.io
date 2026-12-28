@@ -1,0 +1,20 @@
+name: Website problem
+description: Something on the site is wrong, broken or hard to use
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is for the website only. For a problem with one of the tools, open an issue in that tool's repository.
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone
