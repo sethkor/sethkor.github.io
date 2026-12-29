@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sethkor: open source tools for Proxmox VE, homelabs and AWS</title>
-<meta name="description" content="Open source tools for Proxmox VE, homelabs and AWS: labgate, pvebakery, pvebreakglass and s3kor.">
+<title>sethkor: open source tools for AI agents, Proxmox VE, homelabs and AWS</title>
+<meta name="description" content="Open source tools for AI agents, Proxmox VE, homelabs and AWS: labgate, moveto, pvebakery, pvebreakglass and s3kor.">
 <meta property="og:title" content="sethkor: open source tools">
-<meta property="og:description" content="Open source tools for Proxmox VE, homelabs and AWS: labgate, pvebakery, pvebreakglass and s3kor.">
+<meta property="og:description" content="Open source tools for AI agents, Proxmox VE, homelabs and AWS: labgate, moveto, pvebakery, pvebreakglass and s3kor.">
 <meta property="og:url" content="https://sethkor.com/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314232b'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='48' fill='%23ffb454'%3Es%3C/text%3E%3C/svg%3E">
@@ -46,9 +46,9 @@ footer{padding:2.5rem 0 4rem;border-top:1px solid var(--line);color:var(--dim);f
 <body>
 <header>
   <h1>sethkor</h1>
-  <p class="tag">Open source tools for Proxmox VE, homelabs and AWS</p>
+  <p class="tag">Open source tools for AI agents, Proxmox VE, homelabs and AWS</p>
 </header>
-<nav aria-label="Projects"><a href="#labgate">labgate</a><a href="#pvebakery">pvebakery</a><a href="#pvebreakglass">pvebreakglass</a><a href="#s3kor">s3kor</a><a href="#more">More</a></nav>
+<nav aria-label="Projects"><a href="#labgate">labgate</a><a href="#moveto">moveto</a><a href="#pvebakery">pvebakery</a><a href="#pvebreakglass">pvebreakglass</a><a href="#s3kor">s3kor</a><a href="#more">More</a></nav>
 <main>
 <section id="labgate">
   <img class="icon" src="labgate-page.svg" width="144" height="144" alt="labgate's robot house, built from server racks, waving and holding a key">
@@ -61,6 +61,16 @@ curl -fLO $u/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS &amp;&amp; bash labgate-install.sh</code></pre></div>
   <p class="note">Run it as root on a Proxmox VE node, or on a Debian 12 or 13 machine set aside for it. It changes nothing until you say yes.</p>
   <p><a href="https://github.com/sethkor/labgate" aria-label="labgate on GitHub">GitHub</a> · <a href="https://github.com/sethkor/labgate#install">Install guide</a> · <a href="https://github.com/sethkor/labgate#supported-devices">Supported devices</a></p>
+</section>
+<section id="moveto">
+  <img class="icon" src="moveto-page.svg" width="150" height="120" alt="moveto's icon: arrows moving from a laptop's screen to a cloud">
+  <h2>moveto</h2>
+  <p class="what">Close the laptop, keep your Claude Code sessions' work going</p>
+  <p>Type <code>/moveto</code> in one session. It parks every session's unfinished work on a Git branch, starts a remote session for each to carry on, and tells you when you can go. The work moves to Claude's cloud or a computer of your own, and comes back when you ask.</p>
+  <div class="box"><pre tabindex="0"><code>/plugin marketplace add sethkor/moveto
+/plugin install moveto@moveto</code></pre></div>
+  <p class="note">Type these in Claude Code, on macOS or Linux. It needs a Claude plan with cloud sessions.</p>
+  <p><a href="https://github.com/sethkor/moveto" aria-label="moveto on GitHub">GitHub</a> · <a href="https://github.com/sethkor/moveto#use">How to use it</a> · <a href="https://github.com/sethkor/moveto#where-the-work-goes">Where the work goes</a></p>
 </section>
 <section id="pvebakery">
   <h2>pvebakery</h2>
