@@ -2,7 +2,9 @@
 
 The website for my open source tools: [labgate](https://github.com/sethkor/labgate),
 [moveto](https://github.com/sethkor/moveto), [pvebakery](https://github.com/sethkor/pvebakery),
-[pvebreakglass](https://github.com/sethkor/pvebreakglass), [s3kor](https://github.com/sethkor/s3kor) and a few more. It's served by GitHub Pages at <https://sethkor.com>.
+[pvebreakglass](https://github.com/sethkor/pvebreakglass), [s3kor](https://github.com/sethkor/s3kor),
+[connect-backup](https://github.com/sethkor/connect-backup) and
+[redback-pvoutput](https://github.com/sethkor/redback-pvoutput). It's served by GitHub Pages at <https://sethkor.com>.
 
 ## How it works
 
