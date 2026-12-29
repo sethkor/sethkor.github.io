@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sethkor: open source tools for Proxmox VE, homelabs and AWS</title>
-<meta name="description" content="Open source tools for Proxmox VE, homelabs and AWS: labgate, pvebakery, pvebreakglass and s3kor.">
+<title>sethkor: open source tools for AI agents, Proxmox VE, homelabs and AWS</title>
+<meta name="description" content="Open source tools for AI agents, Proxmox VE, homelabs and AWS: labgate, moveto, pvebakery, pvebreakglass and s3kor.">
 <meta property="og:title" content="sethkor: open source tools">
-<meta property="og:description" content="Open source tools for Proxmox VE, homelabs and AWS: labgate, pvebakery, pvebreakglass and s3kor.">
+<meta property="og:description" content="Open source tools for AI agents, Proxmox VE, homelabs and AWS: labgate, moveto, pvebakery, pvebreakglass and s3kor.">
 <meta property="og:url" content="https://sethkor.com/">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314232b'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='48' fill='%23ffb454'%3Es%3C/text%3E%3C/svg%3E">
@@ -26,7 +26,7 @@ header{padding:4rem 0 1rem}
 h1{font-size:clamp(2.6rem,9vw,4rem);line-height:1.1;margin:.6rem 0 .4rem;color:var(--accent)}
 .tag{font-size:1.35rem;margin:0 auto;text-wrap:balance}
 nav{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.6rem;padding:.5rem 1rem;background:var(--bg);border-bottom:1px solid var(--line)}
-nav a{padding:.4rem 0}
+nav a{padding:.4rem 0;white-space:nowrap}
 section{scroll-margin-top:3.5rem;padding:3rem 0;border-top:1px solid var(--line)}
 main section:first-child{border-top:0}
 h2{font-size:2rem;line-height:1.2;margin:0 0 .3rem;color:var(--accent)}
@@ -36,19 +36,17 @@ p{margin:0 auto 1rem;max-width:38rem;text-wrap:pretty}
 pre{margin:0;padding:1.1rem 5.5rem 1.1rem 1.2rem;background:var(--deep);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .box button{position:absolute;top:.6rem;right:.6rem;font:600 14px/1 system-ui,sans-serif;padding:.6rem .8rem;border:0;border-radius:6px;background:var(--accent);color:var(--deep);cursor:pointer}
 .note{color:var(--dim);font-size:1rem}
-ul{list-style:none;margin:1rem 0 0;padding:0}
-li{margin:.7rem 0}
 footer{padding:2.5rem 0 4rem;border-top:1px solid var(--line);color:var(--dim);font-size:1rem}
-@media(max-width:32rem){section{scroll-margin-top:2.9rem}nav{gap:0 .9rem;padding:.4rem .5rem;font-size:.9rem}pre{padding:3.6rem 1rem 1rem;font-size:14px}}
+@media(max-width:32rem){section{scroll-margin-top:2.9rem}nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:0 1.1rem;padding:.4rem 1.25rem;font-size:.95rem}pre{padding:3.6rem 1rem 1rem;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header>
   <h1>sethkor</h1>
-  <p class="tag">Open source tools for Proxmox VE, homelabs and AWS</p>
+  <p class="tag">Open source tools for AI agents, Proxmox VE, homelabs and AWS</p>
 </header>
-<nav aria-label="Projects"><a href="#labgate">labgate</a><a href="#pvebakery">pvebakery</a><a href="#pvebreakglass">pvebreakglass</a><a href="#s3kor">s3kor</a><a href="#more">More</a></nav>
+<nav aria-label="Projects"><a href="#labgate">labgate</a><a href="#moveto">moveto</a><a href="#pvebakery">pvebakery</a><a href="#pvebreakglass">pvebreakglass</a><a href="#s3kor">s3kor</a><a href="#connect-backup">connect-backup</a><a href="#redback-pvoutput">redback-pvoutput</a></nav>
 <main>
 <section id="labgate">
   <img class="icon" src="labgate-page.svg" width="144" height="144" alt="labgate's robot house, built from server racks, waving and holding a key">
@@ -61,6 +59,16 @@ curl -fLO $u/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS &amp;&amp; bash labgate-install.sh</code></pre></div>
   <p class="note">Run it as root on a Proxmox VE node, or on a Debian 12 or 13 machine set aside for it. It changes nothing until you say yes.</p>
   <p><a href="https://github.com/sethkor/labgate" aria-label="labgate on GitHub">GitHub</a> · <a href="https://github.com/sethkor/labgate#install">Install guide</a> · <a href="https://github.com/sethkor/labgate#supported-devices">Supported devices</a></p>
+</section>
+<section id="moveto">
+  <img class="icon" src="moveto-page.svg" width="150" height="120" alt="moveto's icon: arrows moving from a laptop's screen to a cloud">
+  <h2>moveto</h2>
+  <p class="what">Close the laptop, keep your Claude Code sessions' work going</p>
+  <p>Type <code>/moveto</code> in one session. It parks every session's unfinished work on a Git branch, starts a remote session for each to carry on, and tells you when you can go. The work moves to Claude's cloud or a computer of your own, and comes back when you ask.</p>
+  <div class="box"><pre tabindex="0"><code>/plugin marketplace add sethkor/moveto
+/plugin install moveto@moveto</code></pre></div>
+  <p class="note">Type these in Claude Code, on macOS or Linux. It needs a Claude plan with cloud sessions.</p>
+  <p><a href="https://github.com/sethkor/moveto" aria-label="moveto on GitHub">GitHub</a> · <a href="https://github.com/sethkor/moveto#use">How to use it</a> · <a href="https://github.com/sethkor/moveto#where-the-work-goes">Where the work goes</a></p>
 </section>
 <section id="pvebakery">
   <h2>pvebakery</h2>
@@ -95,12 +103,22 @@ brew install --cask sethkor/tap/s3kor</code></pre></div>
   <p class="note">Copy, sync and delete, recorded against a local S3 server</p>
   <p><a href="https://github.com/sethkor/s3kor" aria-label="s3kor on GitHub">GitHub</a> · <a href="https://github.com/sethkor/s3kor#readme">Documentation</a> · <a href="https://github.com/sethkor/s3kor#performance">How it was measured</a></p>
 </section>
-<section id="more">
-  <h2>More tools</h2>
-  <ul>
-    <li><a href="https://github.com/sethkor/connect-backup">connect-backup</a>: back up and restore Amazon Connect instances</li>
-    <li><a href="https://github.com/sethkor/redback-pvoutput">redback-pvoutput</a>: send Redback inverter data to PVOutput</li>
-  </ul>
+<section id="connect-backup">
+  <h2>connect-backup</h2>
+  <p class="what">Back up and restore Amazon Connect instances</p>
+  <p>Back up an instance to a folder or to S3, then restore one object or the whole backup, into the same instance or another. It can run on a schedule in Lambda.</p>
+  <div class="box"><pre tabindex="0"><code>brew update
+brew trust --cask sethkor/tap/connect-backup
+brew install --cask sethkor/tap/connect-backup</code></pre></div>
+  <p><a href="https://github.com/sethkor/connect-backup" aria-label="connect-backup on GitHub">GitHub</a> · <a href="https://github.com/sethkor/connect-backup#quick-start">Quick start</a> · <a href="https://github.com/sethkor/connect-backup/blob/master/docs/restoring.md">Restoring</a></p>
+</section>
+<section id="redback-pvoutput">
+  <h2>redback-pvoutput</h2>
+  <p class="what">Send your Redback solar inverter's data to PVOutput</p>
+  <p>One script, run by cron every five minutes. It reads your generation, consumption and voltage from Redback and uploads them. Try it first with a dry run, which sends nothing to PVOutput.</p>
+  <div class="box"><pre tabindex="0"><code>. ~/.redback-pvoutput.env &amp;&amp; ./redback-pvoutput.sh --dry-run</code></pre></div>
+  <p class="note">Follow the setup guide first. You'll need API access, which you request from Redback's support.</p>
+  <p><a href="https://github.com/sethkor/redback-pvoutput" aria-label="redback-pvoutput on GitHub">GitHub</a> · <a href="https://github.com/sethkor/redback-pvoutput#setup">Setup guide</a> · <a href="https://github.com/sethkor/redback-pvoutput#what-it-uploads">What it uploads</a></p>
 </section>
 </main>
 <footer><p>Found one useful? <a href="https://github.com/sethkor?tab=repositories">Star it on GitHub</a></p><a href="https://github.com/sethkor">GitHub</a> · <a href="https://github.com/sponsors/sethkor">Sponsor</a></footer>
